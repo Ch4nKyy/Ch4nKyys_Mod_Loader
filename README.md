@@ -40,7 +40,7 @@ It can be used alongside NativeModLoader. It automatically detects when NativeMo
 and, in that case, does not load any mods itself. This avoids both loaders hooking \_initterm_e and
 calling Init() on the same mods.
 
-## Building
+## Manual Build
 
 ```
 git clone https://github.com/Ch4nKyy/Ch4nKyys_Mod_Loader.git
@@ -51,3 +51,39 @@ cd Ch4nKyys_Mod_Loader
 Requires [CMake](https://cmake.org/) on your PATH.
 
 publish.ps1 requires [7zip](https://www.7-zip.org/) installed to the default directory.
+
+## Automatic Build
+
+GitHub Actions builds the x64 Release DLL on pushes to `main`, `v*` tags,
+pull requests, and manual runs. Download `version.dll` from the workflow's
+`Ch4nKyys-Mod-Loader-windows-x64` artifact under **Actions > Build DLL**.
+The artifact ZIP contains `version.dll` at the root and is retained for 30 days.
+
+Pushing a version tag such as `v1.0.0` builds that tagged commit and publishes a
+GitHub release using the same tag, with `version.dll` attached and automatically
+generated release notes. Update `VERSION` in `CMakeLists.txt` before tagging a
+new version. Rerunning the workflow skips publication if that release already
+exists.
+
+### Verifying a download
+
+You can check that your downloaded `version.dll` matches the one built by this
+project's automatic build on GitHub. This helps you spot a file that someone
+has changed or replaced, even if you downloaded it from another website.
+
+To check your download:
+
+1. Install the [GitHub CLI](https://cli.github.com/)
+2. Open the folder containing your downloaded `version.dll` in File Explorer.
+   Click the address bar, type `powershell`, and press Enter.
+3. If you have not used the GitHub CLI before, enter `gh auth login` and follow
+   the instructions to sign in to your GitHub account. Then paste the command
+   below and press Enter:
+
+```powershell
+gh attestation verify version.dll --repo Ch4nKyy/Ch4nKyys_Mod_Loader --signer-workflow Ch4nKyy/Ch4nKyys_Mod_Loader/.github/workflows/build.yml
+```
+
+The command compares your file with GitHub's signed record of this project's
+build. A successful check confirms that your file is an exact match for one
+produced by the project's automatic GitHub build.
