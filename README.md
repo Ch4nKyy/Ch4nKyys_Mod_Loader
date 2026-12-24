@@ -4,7 +4,7 @@ For lack of a better name.
 
 DLL mod loader for Windows x64 using a version.dll proxy.
 
-Find it on [Nexusmods](https://www.nexusmods.com/baldursgate3/mods/TODO).
+Find it on [Nexusmods](https://www.nexusmods.com/baldursgate3/mods/25474).
 
 Usage:
 
